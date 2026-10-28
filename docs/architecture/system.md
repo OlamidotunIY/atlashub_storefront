@@ -74,3 +74,7 @@ Atlas Web has recommendations/deep links only. Portal hosts full theme/store man
 6. Price/stock reconciliation, SEO structured data, a11y and storefront latency meet defined gates.
 
 Full contracts, security and operational rules are in adjacent files. No current feature is represented as production-ready.
+
+## Customer identity and extensions
+
+Public shopper authentication is separate from merchant/creator SSO. Templates consume a customer-session capability from the Storefront SDK and may support guest, Atlas-hosted or approved external identity adapters. Analytics and other optional functionality use reviewed extensions with declared permissions and configuration. See [customer identity and extension model](customer-identity-extensions.md).

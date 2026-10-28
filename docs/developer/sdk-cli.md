@@ -62,7 +62,7 @@ Illustrative file names; final React Router route convention chosen in actual sc
 
 Read-only: `products.list/get`, `collections.list/get`, `storefront.getPublicDetails`, media URL resolution, published prices and availability; client React hooks for loading/cache/error.
 
-Customer cart: `cart.create/get/add/update/remove` with untrusted session handling and Java recalculation. Checkout: `checkout.start` returns trusted checkout URL/session, **not** a way to capture card/bank details inside arbitrary theme code. Customer auth, order history and PII require a separate designed, restricted customer flow.
+Customer cart: `cart.create/get/add/update/remove` with untrusted session handling and Java recalculation. Checkout: `checkout.start` returns trusted checkout URL/session, **not** a way to capture card/bank details inside arbitrary theme code. Customer authentication, order history and PII use the restricted customer-session and extension model in [customer identity and extensions](../architecture/customer-identity-extensions.md).
 
 Theme: `useThemeSettings()` and `useStorefrontContext()` return public, validated active theme config and locale/market; developer need not manually pass org ID. SDK should not expose internal billing/merchant settlement, pay:controls, ledger, HR, staff, inventory stock-edit, customer private records, or admin mutation APIs.
 

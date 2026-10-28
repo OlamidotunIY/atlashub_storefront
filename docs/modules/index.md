@@ -32,6 +32,7 @@
 | Hosting/domains | WorkerDeployment, DomainBinding, CertificateStatus | [Domains/SEO/checkout](../architecture/domains-checkout-seo.md) |
 | Assets/storage | Asset, SourceArchive, ReleaseArtifact, UploadSession | [Storage](../architecture/storage-data.md) |
 | Commerce integration | VerifiedStorefrontContext, PublicProductView, CartSession | [Platform APIs](../contracts/platform-apis.md) |
+| Customer identity/extensions | CustomerIdentityLink, CustomerSession, ExtensionInstallation, AnalyticsDestination | [Customer identity and extensions](../architecture/customer-identity-extensions.md) |
 | Security/limits | TenantPolicy, CapabilityPolicy, AuditEntry | [Threat model](../security/theme-sandbox.md) |
 | Observability/finops | UsageRecord, CostAllocation, Alert, SLO | [Operations](../architecture/operations-costs.md) |
 

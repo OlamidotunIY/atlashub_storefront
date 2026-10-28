@@ -82,6 +82,7 @@ As an **independent backend+hosting repository**, Atlas Storefront uses bounded 
 - [Engineering, security, reliability and review rules](docs/guidelines/engineering-rules.md)
 - [Domain, API, integration, security and release tests](docs/guidelines/testing-release.md)
 - [Module delivery roadmap](docs/modules/index.md)
+- [Customer identity, analytics and extension model](docs/architecture/customer-identity-extensions.md)
 
 Use standard independently managed repositories and CI, **no Turborepo/Nx**. Documented architecture does not imply Worker isolation, billing, SSO or provider setup is implemented.
 
