@@ -23,18 +23,19 @@
 
 | Domain | Key aggregates/entities | Documentation |
 |---|---|---|
-| Creator accounts | CreatorProfile, APIGrant, SubmissionRole | [Portal and SSO](../architecture/portal-identity.md) |
-| Theme registry | Theme, ThemeVersion, ThemeRelease | [Theme contract](../contracts/theme-manifest.md) |
-| Editor/config | StorefrontConfiguration, ConfigRevision, ThemeSettings | [Developer toolkit](../developer/sdk-cli.md) |
-| Build and approval | BuildJob, ValidationReport, ReviewCase | [Marketplace lifecycle](../architecture/marketplace-lifecycle.md) |
-| Marketplace | Listing, EntitlementLink, Sale, CreatorEarning | [Marketplace lifecycle](../architecture/marketplace-lifecycle.md) |
-| Installation/publication | Installation, Storefront, Publication, Rollback | [Runtime/hosting](../architecture/runtime-hosting.md) |
-| Hosting/domains | WorkerDeployment, DomainBinding, CertificateStatus | [Domains/SEO/checkout](../architecture/domains-checkout-seo.md) |
-| Assets/storage | Asset, SourceArchive, ReleaseArtifact, UploadSession | [Storage](../architecture/storage-data.md) |
-| Commerce integration | VerifiedStorefrontContext, PublicProductView, CartSession | [Platform APIs](../contracts/platform-apis.md) |
-| Customer identity/extensions | CustomerIdentityLink, CustomerSession, ExtensionInstallation, AnalyticsDestination | [Customer identity and extensions](../architecture/customer-identity-extensions.md) |
-| Security/limits | TenantPolicy, CapabilityPolicy, AuditEntry | [Threat model](../security/theme-sandbox.md) |
-| Observability/finops | UsageRecord, CostAllocation, Alert, SLO | [Operations](../architecture/operations-costs.md) |
+| Creator registry | CreatorProfile, CreatorStatus | [Creator Registry](./creator-registry-design.md) |
+| Theme catalog | Theme, ThemeVersion, ThemeRelease | [Theme Catalog](./theme-catalog-design.md) |
+| Build and approval | ThemeSubmission, BuildJob, ReviewCase | [Theme Submissions](./theme-submissions-design.md) |
+| Extensions | Capability, ProviderConnection, ExtensionInstallation, Binding | [Extension Registry](./extension-registry-design.md) |
+| Storefront configuration | Storefront, ConfigurationRevision, ThemeSettings | [Storefront Configuration](./storefront-configuration-design.md) |
+| Theme installation | ThemeInstallation, UpgradePlan, LicenseProjection | [Theme Installations](./theme-installations-design.md) |
+| Assets/storage | Asset, UploadSession, AssetReference | [Asset Library](./asset-library-design.md) |
+| Hosting/domains | DomainBinding, OwnershipChallenge, CertificateState | [Domain Provisioning](./domain-provisioning-design.md) |
+| Publication | Publication, WorkerDeployment, PublicationSnapshot | [Storefront Publication](./storefront-publication-design.md) |
+| Commerce integration | VerifiedStorefrontContext, PublicCatalogProjection, CartSessionReference | [Commerce Facade](./commerce-facade-design.md) |
+| Observability/finops | UsageRecord, QuotaProjection, OperationalAlert | [Usage and Observability](./usage-observability-design.md) |
+
+The communication and documentation rules for every entry are defined in [Module boundaries and messaging](../architecture/module-boundaries-and-messaging.md).
 
 ## Phase 0 — contracts, identity, environment and threat model
 
