@@ -50,5 +50,7 @@ Payment-provider direct merchant settlement and optional provider connection are
 ## CQRS and events
 Use CQRS where writes are complex and auditable: `SubmitTheme`, `ReviewTheme`, `InstallTheme`, `PublishStorefront`, `VerifyDomain`, `RollbackPublication`; read projections for theme discovery, creator dashboard and deployment status. Do not apply a separate command handler to every cache lookup. Outbox/inbox, retry-safe idempotency, deterministic status and audit. No HTTP handler should directly mutate PostgreSQL without passing application policy and authorization.
 
+Every bounded context owns all four layers. Cross-module read-only interfaces live in `src/shared/ports`; cross-module writes use events. Repository and external-system ports used only by one context remain private to that context. See [module boundaries and messaging](module-boundaries-and-messaging.md).
+
 ## Isolation boundary
 Third-party React code is **untrusted**: build isolated; production SSR in Workers for Platforms **untrusted mode**, initially one Worker per storefront installation and trusted dispatch routing. Browser script can still act maliciously; CSP/review/trusted checkout are mandatory. Treat provider-specific Cloudflare ability/limits as PoC gate, not assumed production fact.
