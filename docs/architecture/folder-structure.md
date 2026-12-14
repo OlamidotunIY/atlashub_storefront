@@ -13,34 +13,21 @@ atlashub_storefront/
 │   ├── modules/
 │   └── security/
 ├── src/
-│   ├── domain/
-│   │   ├── themes/                  # Theme, ThemeVersion, ThemeRelease, invariant rules
-│   │   ├── creators/                # creator profile and theme ownership
-│   │   ├── marketplace/             # listing, review, license eligibility views
-│   │   ├── installations/           # per-store pinned release, entitlement reference
-│   │   ├── storefronts/             # configs, drafts and publications
-│   │   ├── assets/                  # owned media and release references
-│   │   └── domains/                 # verified host/domain and TLS state
-│   ├── application/
-│   │   ├── ports/                   # repos, billing/JAVA auth, Cloudflare/R2/build/events
-│   │   ├── commands/                # create/upload/review/install/config/publish
-│   │   ├── queries/                 # catalog, installations, status and creator sales
-│   │   ├── policies/                # tenancy, entitlement and visibility
-│   │   └── dto/
-│   ├── infrastructure/
-│   │   ├── persistence/             # PostgreSQL, transactions, outbox
-│   │   ├── object-storage/          # R2 signed uploads, object lifecycle
-│   │   ├── cloudflare/              # Workers for Platforms, DNS/TLS, dispatch
-│   │   ├── identity-java/           # centralized Java IAM/SSO validation
-│   │   ├── commerce-java/           # public commerce gateway, billing/entitlements
-│   │   ├── builder/                 # disposable source-build orchestrator
-│   │   ├── queues/                  # durable jobs and scheduled cleanup
-│   │   └── telemetry/
-│   ├── presentation/
-│   │   ├── http/                   # REST/BFF-ready management controllers
-│   │   ├── webhooks/               # signed callbacks; verify before dispatch
-│   │   └── jobs/                   # worker job consumers invoke app commands
-│   └── bootstrap/                  # DI, app config, startup + health
+│   ├── modules/
+│   │   └── <bounded-context>/
+│   │       ├── domain/              # aggregates, value objects, events, invariants
+│   │       ├── application/
+│   │       │   ├── commands/
+│   │       │   ├── queries/
+│   │       │   └── ports/           # private persistence/external-system ports
+│   │       ├── infrastructure/      # PostgreSQL, R2, Cloudflare, Java and queue adapters
+│   │       └── presentation/        # HTTP, webhook, event and job adapters
+│   ├── shared/
+│   │   ├── ports/                   # cross-module read-only ports
+│   │   ├── contracts/               # neutral IDs, paging and event envelope
+│   │   ├── events/                  # outbox/inbox/event bus abstractions
+│   │   └── testing/
+│   └── bootstrap/                   # DI, app config, startup + health
 ├── workers/
 │   ├── build/                      # isolated untrusted source build executable
 │   ├── publish/                    # deployment and cache invalidation executor
@@ -61,7 +48,7 @@ atlashub_storefront/
 └── tsconfig.json
 ```
 
-Directory names are proposals, **not currently present**. Feature context may own full `domain/application/infrastructure/presentation` slices as it grows; choose one consistent code organization and enforce imports. No circular domain dependencies; cross-context communication through named application ports and events.
+Directory names are proposals, **not currently present**. Every bounded context owns a complete `domain/application/infrastructure/presentation` slice. No circular imports are allowed. Cross-context reads use shared read-only ports; cross-context writes use events with outbox/inbox delivery.
 
 ## External repository integrations
 - Separate Auth UI: [atlashub_auth_web](https://github.com/OlamidotunIY/atlashub_auth_web).
