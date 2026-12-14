@@ -46,6 +46,7 @@ Atlas Storefront is the **independent TypeScript management backend and hosting 
 - [Creator-code and platform security](docs/security/theme-sandbox.md)
 - [Operations, scaling, pricing and observability](docs/architecture/operations-costs.md)
 - [Module-by-module backlog, sequence and test gates](docs/modules/index.md)
+- [Module boundaries, shared read ports, outbox/inbox and documentation standard](docs/architecture/module-boundaries-and-messaging.md)
 - [ADR 0001 — selected runtime and alternative](docs/decisions/0001-runtime-options.md)
 - [ADR 0002 — repository, portal and identity](docs/decisions/0002-portal-and-backend-boundaries.md)
 
@@ -53,10 +54,19 @@ Atlas Storefront is the **independent TypeScript management backend and hosting 
 
 ```text
 src/
-  domain/                 # Theme/Creator/Installation/Publication/Domain aggregates
-  application/            # Commands/queries, orchestration, services
-  infrastructure/         # PostgreSQL, R2, Cloudflare, queues, Java API adapters
-  presentation/           # Backend HTTP/BFF-facing APIs
+  modules/
+    <bounded-context>/
+      domain/             # Aggregates, value objects, events and invariants
+      application/
+        commands/
+        queries/
+      infrastructure/     # PostgreSQL, R2, Cloudflare, queues, Java adapters
+      presentation/       # HTTP, event, webhook and job adapters
+  shared/
+    ports/                # Cross-module read-only interfaces
+    contracts/            # Neutral IDs/results/event envelope
+    events/               # Outbox/inbox/event bus abstractions
+  bootstrap/
 workers/
   build/                  # Isolated build worker process/deployment
   publish/                # Deployment/review/cache/domain jobs
